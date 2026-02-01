@@ -1,0 +1,506 @@
+/* style.css */
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif; /* Font santai untuk siswa SMP */
+    background-color: #fdf5e6; /* Warna Krem (Old Lace) */
+    color: #5a3a22; /* Warna Coklat Tua untuk teks */
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff8dc; /* Warna Cornsilk */
+    padding: 30px;
+    border: 3px solid #8b4513; /* Border Coklat Kayu */
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+    color: #8b4513;
+    text-align: center;
+    border-bottom: 2px dashed #deb887;
+    padding-bottom: 10px;
+}
+
+.story-box {
+    background-color: #faebd7; /* Antique White */
+    padding: 15px;
+    border-left: 5px solid #d2691e; /* Chocolate */
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #deb887;
+}
+
+input[type="text"], textarea {
+    width: 95%;
+    padding: 10px;
+    border: 2px solid #8b4513;
+    border-radius: 5px;
+    background-color: #fffff0;
+    font-family: inherit;
+}
+
+button.btn-kirim {
+    background-color: #8b4513;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+button.btn-kirim:hover {
+    background-color: #a0522d;
+}
+
+/* --- CSS UNTUK DIAGRAM PANAH --- */
+.diagram-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* Penting agar garis SVG posisinya pas */
+    margin: 40px 0;
+    padding: 20px;
+}
+
+.kolom-himpunan {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Jarak antar kotak nama */
+}
+
+.item-himpunan {
+    background-color: #fff;
+    border: 2px solid #8b4513;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s;
+    z-index: 2; /* Agar kotak berada di atas garis */
+}
+
+.item-himpunan:hover {
+    background-color: #ffe4b5; /* Warna sorot saat mouse di atasnya */
+}
+
+.item-himpunan.aktif {
+    background-color: #d2691e; /* Warna saat diklik (aktif) */
+    color: white;
+}
+
+/* Area Canvas untuk Garis SVG */
+#svg-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Agar klik tembus ke bawah */
+    z-index: 1; /* Garis ada di belakang kotak */
+}
+
+line {
+    stroke: #8b4513;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* --- CSS KARTESIUS VERSI PRO (Real Graph Look) --- */
+.kartesius-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 50px 0;
+    font-family: 'Arial', sans-serif; /* Font lebih tegas untuk angka/huruf grafik */
+}
+
+.kartesius-layout {
+    display: grid;
+    /* Kolom 1: Label Y, Kolom 2: Garis Sumbu Y, Kolom 3: Area Grafik */
+    grid-template-columns: 80px 5px 1fr;
+    /* Baris 1: Area Grafik, Baris 2: Garis Sumbu X, Baris 3: Label X */
+    grid-template-rows: 1fr 5px 40px;
+    gap: 0;
+    align-items: stretch;
+}
+
+/* AREA UTAMA GRAFIK (Grid Titik) */
+.grafik-area {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Orang */
+    grid-template-rows: repeat(4, 1fr);    /* 4 Makanan */
+    position: relative;
+    width: 400px; /* Ukuran grafik */
+    height: 300px;
+    
+    /* Membuat garis bantu tipis (Grid Lines) ala buku tulis matematika */
+    background-image: 
+        linear-gradient(to right, #e0e0e0 1px, transparent 1px),
+        linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
+    background-size: 25% 25%; /* Sesuaikan dengan jumlah kolom/baris (100% / 4 = 25%) */
+}
+
+/* SUMBU (Garis Tebal Hitam) */
+.sumbu-y {
+    background-color: black;
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    border-radius: 5px 5px 0 0; /* Ujung atas tumpul */
+}
+
+.sumbu-x {
+    background-color: black;
+    grid-row: 2 / 3;
+    grid-column: 3 / 4;
+    border-radius: 0 5px 5px 0; /* Ujung kanan tumpul */
+}
+
+/* LABEL DIAGRAM */
+.label-y-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; /* Jarak antar teks merata */
+    padding-right: 10px;
+    text-align: right;
+    font-weight: bold;
+    color: #8b4513;
+    font-size: 12px;
+}
+
+.label-x-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around; /* Jarak antar teks merata */
+    padding-top: 10px;
+    font-weight: bold;
+    color: #8b4513;
+    grid-column: 3 / 4;
+}
+
+/* TITIK INTERAKSI */
+.titik-temu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    /* Transparan, tapi bisa diklik */
+}
+
+.titik-temu:hover::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: rgba(0,0,0,0.2); /* Bayangan abu saat di-hover */
+    border-radius: 50%;
+}
+
+/* TITIK HITAM (NOKTAH) SAAT DIKLIK */
+.noktah-aktif {
+    width: 16px;
+    height: 16px;
+    background-color: black;
+    border-radius: 50%;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    transform: scale(0); /* Animasi muncul */
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.titik-temu.aktif .noktah-aktif {
+    transform: scale(1); /* Muncul membesar */
+}
+
+/* --- CSS UNTUK MAGIC TEXT --- */
+.hasil-himpunan {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.kotak-rumus {
+    background-color: #fffaf0; /* Floral White */
+    border: 2px dashed #8b4513; /* Garis putus-putus estetik */
+    border-radius: 10px;
+    padding: 15px;
+    display: inline-block;
+    min-width: 300px; /* Lebar minimal biar gak gepeng */
+    font-family: 'Courier New', monospace; /* Font ala koding/matematika */
+    font-size: 18px;
+    font-weight: bold;
+    color: #d2691e; /* Warna Coklat Ceria */
+    box-shadow: 3px 3px 0px rgba(139, 69, 19, 0.2);
+}
+
+/* --- GAYA KHUSUS RME & TABEL --- */
+
+/* Label Karakteristik RME (Kotak Hijau di pojok kiri atas seperti PDF) */
+.rme-badge {
+    background-color: #fdf5e6; /* Krem muda */
+    border: 2px solid #556b2f; /* Hijau tentara */
+    color: #556b2f;
+    padding: 5px 15px;
+    font-weight: bold;
+    border-radius: 5px 5px 5px 0;
+    display: inline-block;
+    margin-bottom: 15px;
+    box-shadow: 2px 2px 0px #556b2f;
+    font-size: 14px;
+}
+
+/* Ikon Kaca Pembesar/Pensil di RME Label */
+.rme-badge i {
+    margin-right: 5px;
+}
+
+/* Tabel Matematika Rapi */
+.tabel-matematika {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: white;
+}
+
+.tabel-matematika th, .tabel-matematika td {
+    border: 2px solid #8b4513; /* Coklat border */
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabel-matematika th {
+    background-color: #faebd7; /* Header tabel warna krem */
+    color: #8b4513;
+}
+
+/* Input di dalam tabel biar rapi */
+.input-tabel {
+    width: 90%;
+    padding: 5px;
+    border: 1px dashed #8b4513;
+    border-radius: 4px;
+    text-align: center;
+    font-family: inherit;
+}
+
+/* Kotak Kesimpulan Hijau (Seperti di PDF hal 3 bawah) */
+.kotak-kesimpulan {
+    background-color: #6b8e23; /* Hijau daun */
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.kotak-kesimpulan input {
+    width: 60%;
+    padding: 5px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 4px;
+}
+
+/* --- GAYA KESIMPULAN PLAYFUL --- */
+.area-kesimpulan-playful {
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #fff8e1; /* Latar kuning muda lembut */
+    border-radius: 20px;
+    border: 3px dashed #ffb74d; /* Garis putus-putus oranye */
+    text-align: center;
+}
+
+.judul-playful {
+    font-size: 24px;
+    color: #d84315;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 0px #fff;
+}
+
+.container-kartu {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.kartu-konsep {
+    width: 250px;
+    padding: 20px;
+    border-radius: 15px 15px 0 15px; /* Ujung kelipat kayak kertas */
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    text-align: left;
+    position: relative;
+}
+
+/* Warna-warni Kartu */
+.kartu-domain { background-color: #ffccbc; transform: rotate(-2deg); } /* Merah Muda */
+.kartu-kodomain { background-color: #b2dfdb; transform: rotate(2deg); } /* Biru Muda */
+.kartu-range { background-color: #e1bee7; transform: rotate(-1deg); } /* Ungu Muda */
+
+/* Efek pas disorot mouse */
+.kartu-konsep:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+}
+
+.kartu-konsep h4 {
+    margin-top: 0;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif; /* Font santai */
+    color: #444;
+}
+
+.input-playful {
+    width: 90%;
+    border: none;
+    border-bottom: 2px dashed #666;
+    background: transparent;
+    padding: 8px;
+    font-family: inherit;
+    color: #333;
+    outline: none;
+}
+
+.input-playful:focus {
+    border-bottom: 2px solid #000;
+}
+
+.ikon-sudut {
+    position: absolute;
+    top: -15px;
+    right: -10px;
+    font-size: 30px;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- GAYA TAMBAHAN MATEMATIKA FORMAL --- */
+
+/* Badge/Label Hijau RME (Persis PDF) */
+.rme-badge {
+    background-color: #f0fdf4; /* Hijau mint muda */
+    border-left: 6px solid #15803d; /* Hijau tua */
+    color: #14532d;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 40px 0 15px 0;
+    border-radius: 0 5px 5px 0;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+    display: inline-block;
+}
+
+/* Tabel Perbandingan Rapi */
+.tabel-matematika {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    background-color: #fff;
+}
+
+.tabel-matematika th {
+    background-color: #ffedd5; /* Oranye muda header */
+    color: #9a3412;
+    padding: 12px;
+    border: 2px solid #fdba74;
+}
+
+.tabel-matematika td {
+    padding: 10px;
+    border: 2px solid #fdba74;
+    text-align: center;
+}
+
+/* Inputan dalam tabel */
+.input-tabel {
+    width: 90%;
+    padding: 8px;
+    border: 1px dashed #ca8a04;
+    border-radius: 5px;
+    text-align: center;
+    background-color: #fffbeb;
+}
+
+/* Kotak Kontribusi Siswa */
+.kotak-kontribusi {
+    background-color: #ecfccb; /* Hijau lemon lembut */
+    padding: 20px;
+    border-radius: 15px;
+    border: 3px dashed #84cc16;
+    text-align: left;
+}
+
+@keyframes munculPelan {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- WARNA BADGE RME BARU --- */
+
+/* Badge Biru (Konteks) */
+.rme-badge-konteks {
+    background-color: #e3f2fd; /* Biru muda banget */
+    border-left: 6px solid #1565c0; /* Biru tua */
+    color: #0d47a1;
+    padding: 10px 15px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+    border-radius: 0 5px 5px 0;
+}
+
+/* Badge Ungu (Model) */
+.rme-badge-model {
+    background-color: #f3e5f5; /* Ungu muda banget */
+    border-left: 6px solid #7b1fa2; /* Ungu tua */
+    color: #4a148c;
+    padding: 10px 15px;
+    font-weight: bold;
+    display: inline-block;
+    margin: 30px 0 15px 0;
+    border-radius: 0 5px 5px 0;
+}
+
+/* Kotak Pertanyaan Konteks (Santai) */
+.kotak-konteks {
+    background-color: white;
+    border: 2px solid #bbdefb; /* Garis biru lembut */
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.tbl-hantu{
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+    background-color: #628141;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.tbl-hantu:hover{
+    transform: scale(1.1) translateY(-5px);
+}

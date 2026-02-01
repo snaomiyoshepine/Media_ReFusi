@@ -1,0 +1,488 @@
+*{
+    text-decoration: none;
+    margin: 0px;
+    padding: 0px;
+}
+body{
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Open sans', sans-serif;
+}
+.wrapper{
+    width: 1100px;
+    margin: auto;
+    position: relative;
+}
+
+.logo a{
+    font-size: 50px;
+    font-weight: bold;
+    float: left;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #628141;
+}
+
+.menu{
+    float: right;
+}
+
+nav{
+    width: 100%;
+    margin: auto;
+    display: flex;
+    line-height: 80px;
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+    background: #FFFFFF;
+    z-index: 1;
+    border-bottom: 1px solid #1B211A;
+}
+
+nav ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+nav ul li{
+    float: left;
+}
+
+nav ul li a{
+    color: black;
+    font-weight: bold;
+    text-align: center;
+    padding: 0px 16px 0px 16px;
+    text-decoration: none;
+}
+
+nav ul li a:hover{
+    text-decoration: underline;
+}
+
+section{
+    margin: auto;
+    display: flex;
+    margin-bottom: 50px;
+}
+
+.kolom{
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.kolom .deskripsi{
+    font-size: 20px;
+    font-weight: bold;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #1B211A;
+    margin-bottom: 2px;
+}
+
+h2{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 800;
+    font-size: 45px;
+    margin-bottom: 20px;
+    color: #1B211A;
+    width: 100%;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+a.tbl-biru{
+    background: #628141;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 15px 20px 15px 20px;
+    color: #FFFFFF;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+a.tbl-biru:hover{
+    background: #EBD5AB;
+    text-decoration: none;
+}
+
+a.tbl-pink{
+    background: #EBD5AB;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 15px 20px 15px 20px;
+    color: #1B211A;
+    cursor: pointer;
+    font-weight: bold; 
+}
+
+a.tbl-pink:hover{
+    background: #628141;
+    text-decoration: none;
+}
+
+p{
+    margin: 0;
+    padding: 10px 0px 10px 0px;
+    line-height: 1.6;
+}
+
+.tengah{
+    text-align: center;
+    width: 100%;
+}
+
+.tantangan-list{
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.kartu-tantangan{
+    width: 20%;
+    margin: 0 auto;
+}
+
+.kartu-tantangan img{
+    width: 80%;
+    border-radius: 50%;
+}
+
+.kartu-tantangan p{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    text-align: center;
+    color: #1B211A;
+}
+
+.ttn{
+    margin-top: 10px;
+    font-weight: bold;
+    color: #628141;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 1px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.ttn:hover{
+    color: #EBD5AB;
+}
+
+.materi-list{
+    width: 100%;
+    position:relative;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.kartu-materi{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0;
+    margin: 0 auto;
+}
+
+.kartu-materi img{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius:10px;
+    transition: 0.3s;
+    display: block;
+    transition: 0.3s ease;
+}
+
+
+.kartu-materi img:hover{
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    filter: brightness(1.1);
+    cursor: pointer;
+}
+
+.kartu-materi a{
+    background-color: #628141;
+    margin: 20px;
+    border-radius: 15px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    text-decoration: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#tentang{
+    background: #628141;
+    padding: 50px 0px 50px 0px;
+}
+
+.footer{
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    margin: auto;
+}
+
+.footer-section{
+    width: 20%;
+    margin: 0 auto;
+}
+
+h3{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #FFFFFF;
+    width: 100%;
+    line-height: 50px;
+}
+
+#copyright{
+    text-align: center;
+    width: 100%;
+    padding: 30px 0px 30px 0px;
+    margin-top: 10px;
+}
+
+@media screen and (max-width: 991.98px) {
+    .wrapper {
+        width: 90%;
+    }  
+    .logo a{
+        display: block;
+        width: 100%;
+        text-align: center;
+    } 
+    nav.beranda{
+        width: 100%;
+        margin: 0;
+    }
+    nav .beranda ul {
+        text-align: center;
+        margin: auto;
+        line-height: 60px;
+    }
+    nav .beranda ul li{
+        display: inline-block;
+        float: none;
+    }
+    section{
+        display: block;
+    }
+    section img{
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .kartu-tantangan{
+        width: 50%;
+    }
+    .kartu-materi img{
+        width: 50%;
+        transition: 0.3s ease;
+    }
+
+    .kartu-materi img:hover{
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        filter: brightness(1.1);
+        cursor: pointer;
+    }
+    .kartu-beranda{
+        width: 50%;
+    }
+}
+
+a.tbl-merah{
+    background: #EBD5AB;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 15px 20px 15px 20px;
+    color: #1B211A;
+    cursor: pointer;
+    font-weight: bold; 
+}
+
+a.tbl-merah:hover{
+    background: #628141;
+    text-decoration: none;
+}
+
+h4{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #1B211A;
+    width: 100%;
+    line-height: 50px;
+}
+
+h5{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #1B211A;
+    width: 100%;
+    line-height: 50px;
+}
+
+.beranda-list{
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.kartu-beranda{
+    background: #F6F0D7;
+    width: 15%;
+    margin: 0 auto;
+    padding: 0px 5px 0px 5px;
+    border: 3px solid #628141;
+}
+
+.eksplorasi-list{
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.kartu-eksplorasi{
+    background: #F6F0D7;
+    width: 15%;
+    margin: 0 auto;
+    padding: 0px 5px 0px 5px;
+    border: 3px solid #628141;
+}
+
+.kartu-eksplorasi h5{
+    text-align: center;
+    margin-top: 5px;
+    text-decoration: none;
+    color: #1B211A;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.kartu-eksplorasi p{
+    text-align: center;
+    margin-top: 0px;
+    margin-bottom: 5px;
+}
+
+.kartu-eksplorasi a{
+    text-align: center;
+    margin-top: 5px;
+    text-decoration: none;
+    text-decoration-color: #1B211A;
+}
+
+.gambar2{
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.gambar1{
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.tombolm1{
+    cursor: pointer;
+}
+
+.tantangan2{
+    width: 90%;
+    margin: 0 auto;
+    display: block;
+    height: 600px;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+.tantangan3{
+    width: 90%;
+    margin: 0 auto;
+    display: block;
+    height: 600px;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+@media(max-width:768px){
+    .tantangan1{
+        height: 400px;
+    }
+    .tantangan2{
+        height: 400px;
+    }
+    .tantangan3{
+        height: 400px;
+    }
+    .wadah-t{
+        padding: 15px;
+        margin: 20px 10px;
+        width: auto;
+    }
+}
+
+.tbl-hantu{
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999999;
+    background-color: #628141;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.tbl-hantu:hover{
+    transform: scale(1.1) translateY(-5px);
+}
+
+.wadah-t{
+    background-color: #FFFFFF;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.judul-t{
+    color: #628141;
+    margin-bottom: 10px;
+}
+
+.instruksi-t{
+    color: #666;
+    margin-bottom: 20px;
+}

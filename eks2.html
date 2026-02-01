@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesta Rasa Nusantara - ReFusi</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="rme-badge-konteks">
+        🌱 Penggunaan Konteks
+    </div>
+    <h1>PESTA RASA NUSANTARA 🍛</h1>
+
+    <div class="story-box">
+        <p>
+            Halo, Teman-teman! Selamat datang di <strong>Pesta Rasa Nusantara</strong>. 
+            Hari ini, empat tamu penting kita yaitu <strong>Dion, Siti, Berni, dan Ayu</strong> 
+            akan mencicipi beberapa menu utama yaitu Rendang, Gudeg, Karedok, dan Soto Banjar.
+        </p>
+        <p>
+            Namun gawat! 😱 Buku catatan panitia hilang. 
+            Berdasarkan ingatan panitia, pesanan mereka adalah:
+        </p>
+        <ul>
+            <li>👤 <strong>Dion</strong> memesan Rendang.</li>
+            <li>👤 <strong>Siti</strong> memesan Gudeg.</li>
+            <li>👤 <strong>Berni</strong> memesan Karedok.</li>
+            <li>👤 <strong>Ayu</strong> memesan Soto Banjar.</li>
+        </ul>
+    </div>
+
+    <hr style="border-top: 2px dashed #8b4513; margin: 30px 0;">
+
+    <!--<h2>📝 Ayo </h2>-->
+    <p>Bantu panitia mencatat kembali data tersebut ke dalam himpunan!</p>
+
+    <form name="submit-to-google-sheet">
+        
+    <div class="kotak-konteks">
+        <p>Bayangkan kamu sedang berada di acara hajatan atau pesta makan-makan. Suasananya ramai, banyak orang, dan banyak makanan enak!</p>
+        
+        <label>1. Siapa saja tamu yang datang ke Pesta Rasa Nusantara?</label>
+        <input type="text" name="cerita_tamu" placeholder="Misal: Dion, Siti, Berni..." style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;">
+
+        <label>2. Tuliskan nama-nama tamu yang datang ke dalam himpunan A!</label>
+        <input type="text" name="himpunan_tamu" placeholder="Misal: Dion, Siti, Berni..." style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;">
+
+        <label>3. Menu utama apa saja yang akan disajikan?</label>
+        <input type="text" name="cerita_makanan" placeholder="Misal: Rendang, Gudeg..." style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;">
+
+        <label>4. Tuliskan menu utama ke dalam himpunan B!</label>
+        <input type="text" name="himpunan_makanan" placeholder="Misal: Dion, Siti, Berni..." style="width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;">
+
+        <label>5. Jelaskan hubungan apa yang terjadi di antara himpunan A dan himpunan B!</label>
+        <textarea name="cerita_hubungan" rows="2" placeholder="Ceritakan apa yang terjadi... (Misal: Mereka sedang memilih... atau Mereka sedang memakan...)" style="width: 95%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit;"></textarea>
+    </div>
+
+    <div class="rme-badge-model">
+        📊 Penggunaan Model
+    </div>
+
+    <p>Nah, supaya lebih rapi dan mudah dicatat, mari kita ubah cerita pestamu tadi menjadi bentuk matematika!</p>
+    
+    <div style="background-color: #fff; padding: 20px; border-left: 4px solid #7b1fa2; box-shadow: 2px 2px 10px rgba(0,0,0,0.05);">
+        <p><strong>Mari kita buat kesepakatan model:</strong></p>
+        <ul>
+            <li>Kumpulan tamu tadi, kita beri nama: <strong> Himpunan A</strong></li>
+            <li>Kumpulan makanan, kita beri nama: <strong> Himpunan B</strong></li>
+        </ul>
+
+        <label style="font-weight: bold; color: #4a148c;">Jadi menurutmu, apa itu RELASI?</label>
+        <textarea name="definisi_relasi_awal" rows="3" placeholder="Jelaskan dengan bahasamu sendiri, Relasi adalah..." style="width: 95%; padding: 10px; margin-top: 10px; border: 2px dashed #7b1fa2; border-radius: 10px; background-color: #f3e5f5;"></textarea>
+    </div>
+
+    <br>
+    <p>Sekarang, ayo kita gambarkan model matematikanya di bawah ini!</p>
+
+        <h3>🎯 Buatlah Relasinya!</h3>
+    <p>Klik Nama di kiri, lalu klik Makanan di kanan untuk membuat garis.</p>
+    <div style="text-align: center; margin-bottom: 10px;">
+        <button type="button" onclick="hapusSemuaGaris()" style="font-size: 12px; padding: 5px 10px;">❌ Hapus Semua Garis</button>
+    </div>
+
+    <div class="diagram-container">
+        <svg id="svg-area"></svg>
+
+        <div class="kolom-himpunan" id="kolom-kiri">
+            <div class="item-himpunan" data-id="Dion" onclick="pilihKiri(this)">Dion</div>
+            <div class="item-himpunan" data-id="Siti" onclick="pilihKiri(this)">Siti</div>
+            <div class="item-himpunan" data-id="Berni" onclick="pilihKiri(this)">Berni</div>
+            <div class="item-himpunan" data-id="Ayu" onclick="pilihKiri(this)">Ayu</div>
+        </div>
+
+        <div class="kolom-himpunan" id="kolom-kanan">
+            <div class="item-himpunan" data-id="Rendang" onclick="pilihKanan(this)">Rendang</div>
+            <div class="item-himpunan" data-id="Gudeg" onclick="pilihKanan(this)">Gudeg</div>
+            <div class="item-himpunan" data-id="Karedok" onclick="pilihKanan(this)">Karedok</div>
+            <div class="item-himpunan" data-id="Soto Banjar" onclick="pilihKanan(this)">Soto Banjar</div>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <p>Berdasarkan diagram panah yang sudah kamu buat di atas, coba lengkapi tabel berikut:</p>
+        <table class="tabel-matematika">
+            <thead>
+                <tr>
+                    <th>Domain (Daerah Asal)</th>
+                    <th>Kodomain (Daerah Kawan)</th>
+                    <th>Range (Daerah Hasil)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" name="isi_domain" class="input-tabel" placeholder="Contoh: Dion, Siti..."></td>
+                    <td><input type="text" name="isi_kodomain" class="input-tabel" placeholder="Contoh: Rendang, Gudeg..."></td>
+                    <td><input type="text" name="isi_range" class="input-tabel" placeholder="Yang terkena panah saja..."></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="kotak-kesimpulan">
+        <p><strong>Kesimpulan:</strong></p>
+        <div style="margin-bottom: 10px;">
+            <label>Domain adalah:</label>
+            <input type="text" name="def_domain" placeholder="Jelaskan dengan bahasamu...">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Kodomain adalah:</label>
+            <input type="text" name="def_kodomain" placeholder="Jelaskan dengan bahasamu...">
+        </div>
+        <div>
+            <label>Range adalah:</label>
+            <input type="text" name="def_range" placeholder="Jelaskan dengan bahasamu...">
+        </div>
+    </div>
+
+    <hr style="border-top: 2px dashed #8b4513; margin: 40px 0;">
+
+    <div class="rme-badge">
+        🔍 Interaktivitas & Intertwining
+    </div>
+
+    <h3>🔄 Membalik Relasi (B ke A)</h3>
+    <p>Lalu, bagaimana jika relasi himpunan B ke himpunan A? Ayo kita telusuri perbedaannya!</p>
+    
+    <table class="tabel-matematika">
+        <thead>
+            <tr>
+                <th style="width: 50px;">No.</th>
+                <th>Letak Perbedaan</th>
+                <th>Relasi dari A ke B</th>
+                <th>Relasi dari B ke A</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Domain</td>
+                <td><input type="text" name="beda_domain_AB" class="input-tabel"></td>
+                <td><input type="text" name="beda_domain_BA" class="input-tabel"></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Kodomain</td>
+                <td><input type="text" name="beda_kodomain_AB" class="input-tabel"></td>
+                <td><input type="text" name="beda_kodomain_BA" class="input-tabel"></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Nama Relasi</td>
+                <td><input type="text" name="beda_relasi_AB" class="input-tabel" placeholder="Memesan..."></td>
+                <td><input type="text" name="beda_relasi_BA" class="input-tabel" placeholder="Dipesan oleh..."></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="rme-badge">
+        💡 Kontribusi Siswa
+    </div>
+    
+    <div style="background-color: #fff8dc; padding: 15px; border-radius: 10px; border: 2px solid #8b4513;">
+        <p><strong>Menurutmu, mengapa terdapat perbedaan di kedua relasi tersebut sedangkan kedua relasi terdiri dari dua himpunan yang sama?</strong></p>
+        <textarea name="jawaban_kontribusi_siswa" style="width: 95%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" rows="3"></textarea>
+    </div>
+   
+    <input type="hidden" name="jawaban_diagram_panah" id="input-diagram">
+
+    <hr style="border-top: 2px dashed #8b4513; margin: 30px 0;">
+
+   <hr style="border-top: 2px dashed #8b4513; margin: 30px 0;">
+
+    <h3>📈 Koordinat Kartesius</h3>
+    <p>Klik pada titik pertemuan garis untuk menandai koordinat!</p>
+
+    <div class="kartesius-wrapper">
+        <div class="kartesius-layout">
+            
+            <div class="label-y-container">
+                <div>Soto Banjar</div>
+                <div>Karedok</div>
+                <div>Gudeg</div>
+                <div>Rendang</div>
+            </div>
+
+            <div class="sumbu-y"></div>
+
+            <div class="grafik-area">
+                <div class="titik-temu" onclick="klikTitik(this, 'Dion', 'Soto Banjar')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Siti', 'Soto Banjar')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Berni', 'Soto Banjar')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Ayu', 'Soto Banjar')"><div class="noktah-aktif"></div></div>
+
+                <div class="titik-temu" onclick="klikTitik(this, 'Dion', 'Karedok')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Siti', 'Karedok')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Berni', 'Karedok')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Ayu', 'Karedok')"><div class="noktah-aktif"></div></div>
+
+                <div class="titik-temu" onclick="klikTitik(this, 'Dion', 'Gudeg')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Siti', 'Gudeg')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Berni', 'Gudeg')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Ayu', 'Gudeg')"><div class="noktah-aktif"></div></div>
+
+                <div class="titik-temu" onclick="klikTitik(this, 'Dion', 'Rendang')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Siti', 'Rendang')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Berni', 'Rendang')"><div class="noktah-aktif"></div></div>
+                <div class="titik-temu" onclick="klikTitik(this, 'Ayu', 'Rendang')"><div class="noktah-aktif"></div></div>
+            </div>
+
+            <div class="sumbu-x"></div>
+
+            <div class="label-x-container">
+                <div>Dion</div>
+                <div>Siti</div>
+                <div>Berni</div>
+                <div>Ayu</div>
+            </div>
+
+        </div>
+    </div>
+<div class="hasil-himpunan">
+        <h4>📝 Himpunan Pasangan Terurut:</h4>
+        
+        <p>Coba tuliskan himpunan pasangan terurut berdasarkan grafik di atas:</p>
+        <textarea name="jawaban_siswa_manual" placeholder="Contoh: {(Dion, Rendang), ...}" 
+                  style="width: 80%; padding: 10px; border: 2px solid #8b4513; border-radius: 5px; font-family: monospace;"></textarea>
+        
+        <br><br>
+
+        <button type="button" onclick="cekJawaban()" style="width: auto; padding: 10px 30px; margin: 0 auto;">
+            🔍 Cek Apakah Tulisanmu Benar?
+        </button>
+
+        <br><br>
+
+        <div id="kunci-jawaban-container" style="display: none;">
+            <p><strong>Penulisan Matematika yang Tepat:</strong></p>
+            <div id="teks-otomatis" class="kotak-rumus">{ }</div>
+            <p><small><em>Bandingkan tulisanmu dengan kotak di atas. Apakah sudah sama?</em></small></p>
+        </div>
+    </div>
+
+    <input type="hidden" name="jawaban_kartesius" id="input-kartesius">
+
+<div class="area-kesimpulan-playful">
+        <h3 class="judul-playful">✨ Misi Terakhir: Bongkar Rahasia Pesta! ✨</h3>
+        <p>Dari kegiatan makan-makan tadi, yuk kita simpulkan definisinya dengan bahasamu sendiri!</p>
+        
+        <div class="container-kartu">
+            
+            <div class="kartu-konsep kartu-domain">
+                <div class="ikon-sudut">🙋‍♂️</div>
+                <h4>Siapa itu Domain?</h4>
+                <p>Dalam pesta ini, Domain itu ibarat...</p>
+                <textarea name="def_domain" class="input-playful" rows="3" placeholder="Contoh: Kumpulan orang yang memesan..."></textarea>
+            </div>
+
+            <div class="kartu-konsep kartu-kodomain">
+                <div class="ikon-sudut">📜</div>
+                <h4>Apa itu Kodomain?</h4>
+                <p>Kalau Kodomain itu ibarat...</p>
+                <textarea name="def_kodomain" class="input-playful" rows="3" placeholder="Contoh: Daftar semua menu yang ada..."></textarea>
+            </div>
+
+            <div class="kartu-konsep kartu-range">
+                <div class="ikon-sudut">🍲</div>
+                <h4>Apa bedanya sama Range?</h4>
+                <p>Nah, kalau range itu...</p>
+                <textarea name="def_range" class="input-playful" rows="3" placeholder="Contoh: Makanan yang beneran dipilih aja..."></textarea>
+            </div>
+
+        </div>
+        <br>
+        <p><em><small>Tips: Tulis santai aja kayak lagi curhat di diary! 📝</small></em></p>
+    </div>
+    
+    <br><br>
+    
+<div style="text-align: center; margin: 30px 0;">
+        <p>Sudah yakin dengan definisimu di atas? 🤔</p>
+        <button type="button" onclick="bukaRahasia()" id="btn-buka-rahasia" 
+                style="background-color: #e65100; color: white; padding: 12px 25px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 14px; box-shadow: 0px 4px 6px rgba(0,0,0,0.2); transition: 0.3s;">
+            🔐 Klik untuk Membuka Kunci Jawaban
+        </button>
+    </div>
+    
+    <div id="kotak-rahasia" style="display: none; background-color: #fff8e1; border: 3px dashed #d84315; border-radius: 15px; padding: 25px; margin: 20px 0; text-align: left; box-shadow: 5px 5px 0px rgba(0,0,0,0.1); animation: munculPelan 0.8s;">
+        
+        <h3 style="text-align: center; color: #bf360c; margin-top: 0;">🎉 Tadaaa! Ini Konsep Resminya:</h3>
+        
+        <div style="margin-top: 20px; line-height: 1.6;">
+            <p><strong>🎯 Domain:</strong> Adalah daerah asal (semua anggota Himpunan A / Tamu). <br> 
+            <em style="color: #555;">(Contoh: Dion, Siti, Berni, Ayu)</em></p>
+            
+            <p><strong>📜 Kodomain:</strong> Adalah daerah kawan (semua pilihan menu yang tersedia di Himpunan B). <br> 
+            <em style="color: #555;">(Contoh: Rendang, Gudeg, Karedok, Soto Banjar)</em></p>
+            
+            <p><strong>✅ Range:</strong> Adalah daerah hasil (menu yang BENAR-BENAR terpilih/punya pasangan). <br> 
+            <em style="color: #555;">Dalam kasus ini, Range sama dengan Kodomain karena semua makanan habis dipesan!</em></p>
+        </div>
+
+        <p style="text-align: center; font-style: italic; margin-top: 20px; font-weight: bold; color: #bf360c;">
+            Gimana? Definisi buatanmu sudah mirip belum? 😎
+        </p>
+    </div>
+
+        <div class="input-group">
+            <label><strong>Nama Lengkap Kamu:</strong></label><br>
+            <input type="text" name="nama_siswa" placeholder="Tulis namamu disini..." required>
+        </div>
+
+        <button type="submit" class="btn-kirim">💾 Simpan Jawaban Saya</button>
+    </form>
+</div>
+
+<script>
+    // --- PASTE LINK APPS SCRIPT KAMU DI BAWAH INI ---
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbx1HW2ok1hGXeDUoerM8X1xI30TiKmUXqAHCcKmr2kxQSnj8jUJ9CpaSjQEq27Nj6WzLA/exec'; 
+    // ------------------------------------------------
+    
+    const form = document.forms['submit-to-google-sheet'];
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        
+        // Ubah tombol jadi loading
+        const btn = document.querySelector('.btn-kirim');
+        btn.innerHTML = "⏳ Sedang Mengirim...";
+        btn.disabled = true;
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                console.log('Success!', response);
+                alert("Hebat! Jawabanmu sudah tercatat di sistem Ibu Guru.");
+                form.reset();
+                btn.innerHTML = "💾 Simpan Jawaban Saya";
+                btn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert("Yah, koneksi terputus. Coba lagi ya!");
+                btn.innerHTML = "💾 Simpan Jawaban Saya";
+                btn.disabled = false;
+            });
+    });
+    // --- LOGIKA DIAGRAM PANAH ---
+    let pilihanKiri = null;
+    let daftarRelasi = []; // Untuk menyimpan data garis
+
+    function pilihKiri(elemen) {
+        // Hapus warna aktif dari semua tombol kiri
+        document.querySelectorAll('#kolom-kiri .item-himpunan').forEach(el => el.classList.remove('aktif'));
+        
+        // Tandai yang baru diklik
+        elemen.classList.add('aktif');
+        pilihanKiri = elemen;
+    }
+
+    function pilihKanan(elemen) {
+        if (!pilihanKiri) {
+            alert("Pilih nama orang di sebelah kiri dulu, ya!");
+            return;
+        }
+
+        // Gambar Garis
+        buatGaris(pilihanKiri, elemen);
+
+        // Simpan datanya ke text (misal: "Dion->Rendang")
+        let relasiBaru = pilihanKiri.dataset.id + "->" + elemen.dataset.id;
+        daftarRelasi.push(relasiBaru);
+        
+        // Masukkan ke input tersembunyi agar terkirim ke Google Sheet
+        document.getElementById('input-diagram').value = daftarRelasi.join(", ");
+
+        // Reset pilihan
+        pilihanKiri.classList.remove('aktif');
+        pilihanKiri = null;
+    }
+
+    function buatGaris(div1, div2) {
+        const svg = document.getElementById('svg-area');
+        const pos1 = div1.getBoundingClientRect();
+        const pos2 = div2.getBoundingClientRect();
+        const container = document.querySelector('.diagram-container').getBoundingClientRect();
+
+        // Hitung koordinat tengah tombol (relatif terhadap kotak container)
+        const x1 = pos1.right - container.left;
+        const y1 = pos1.top + (pos1.height / 2) - container.top;
+        const x2 = pos2.left - container.left;
+        const y2 = pos2.top + (pos2.height / 2) - container.top;
+
+        // Buat elemen garis baru
+        const garis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        garis.setAttribute('x1', x1);
+        garis.setAttribute('y1', y1);
+        garis.setAttribute('x2', x2);
+        garis.setAttribute('y2', y2);
+        
+        svg.appendChild(garis);
+    }
+
+    function hapusSemuaGaris() {
+        const svg = document.getElementById('svg-area');
+        svg.innerHTML = ''; // Hapus visual garis
+        daftarRelasi = []; // Hapus data memori
+        document.getElementById('input-diagram').value = ''; // Hapus data input
+    }
+
+    // --- LOGIKA KARTESIUS BARU ---
+// --- LOGIKA KARTESIUS & VALIDASI RME ---
+    let dataKartesius = [];
+
+    function klikTitik(elemen, nama, makanan) {
+        // 1. Logika Klik (Sama seperti sebelumnya)
+        if (elemen.classList.contains('aktif')) {
+            elemen.classList.remove('aktif');
+            // Hapus data
+            dataKartesius = dataKartesius.filter(item => item !== `${nama}-${makanan}`);
+        } else {
+            elemen.classList.add('aktif');
+            // Tambah data
+            dataKartesius.push(`${nama}-${makanan}`);
+        }
+
+        // 2. Simpan ke Input Hidden (Supaya masuk Google Sheet)
+        document.getElementById('input-kartesius').value = dataKartesius.join(", ");
+
+        // 3. Update Kunci Jawaban di latar belakang (TAPI JANGAN DITAMPILKAN DULU)
+        siapkanKunciJawaban();
+        
+        // Sembunyikan lagi kunci jawaban kalau siswa mengubah grafik
+        // (Supaya siswa harus nge-cek lagi validitasnya)
+        document.getElementById('kunci-jawaban-container').style.display = 'none';
+    }
+
+    function siapkanKunciJawaban() {
+        // Mengubah "Dion-Rendang" jadi "(Dion, Rendang)"
+        const formatMatematika = dataKartesius.map(item => {
+            const pecah = item.split('-'); 
+            return `(${pecah[0]}, ${pecah[1]})`;
+        });
+        
+        // Bungkus dengan kurung kurawal
+        const hasilAkhir = `{ ${formatMatematika.join(', ')} }`;
+        
+        // Masukkan ke kotak kunci (tapi masih tersembunyi)
+        document.getElementById('teks-otomatis').innerText = hasilAkhir;
+    }
+
+    // FUNGSI BARU: Dipanggil saat tombol "Cek Jawaban" diklik
+    function cekJawaban() {
+        const kunciContainer = document.getElementById('kunci-jawaban-container');
+        
+        // Munculkan kotak kunci jawaban
+        kunciContainer.style.display = 'block';
+        
+        // Scroll otomatis ke bawah sedikit biar kuncinya kelihatan
+        kunciContainer.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- FUNGSI BUKA KUNCI JAWABAN (ANTI NGINTIP) ---
+    function bukaRahasia() {
+        // 1. Munculkan kotak rahasia
+        const kotak = document.getElementById('kotak-rahasia');
+        kotak.style.display = 'block';
+
+        // 2. Sembunyikan tombolnya (biar rapi)
+        const tombol = document.getElementById('btn-buka-rahasia');
+        tombol.style.display = 'none';
+
+        // 3. Scroll otomatis ke kotak biar siswa sadar
+        kotak.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+<a href="eksplorasi.html" class="tbl-hantu">Kembali</a>
+
+</body>
+</html>
